@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="design.css?v=9" />
   <script>
     (function () {
       try {
@@ -20,7 +21,9 @@
   </script>
 </head>
 <body class="dashboard-body skye-body skye-document-page"><div class="dash-bg-grid" aria-hidden="true"></div><div class="dash-glow" aria-hidden="true"></div><main class="skye-document skye-docs-document"><nav class="docs-nav page-navigation" aria-label="Site navigation"><a href="index.html">Home</a><a href="docs.html" aria-current="page">Docs</a><a href="policies.html">Policies</a><a href="https://discord.gg/R38JMtnBVx" target="_blank" rel="noopener noreferrer">Support ↗</a></nav><header class="dash-hero">
-      <img class="site-logo" src="assets/logo.png" alt="" width="64" height="64" /><span class="dash-eyebrow">// skye</span><h1 class="dash-title">Docs</h1><p class="dash-desc">Setup, commands and practical guidance. Updated 31 October 2026.</p></header><nav class="docs-nav" aria-label="On this page"><a href="#guide">Getting started</a><a href="#setup">Feature setup</a><a href="#moderation">Moderation &amp; security</a><a href="#commands">Commands</a></nav>
+      <div class="hero-copy">
+      <img class="site-logo" src="assets/logo.png" alt="" width="64" height="64" /><span class="dash-eyebrow">// skye</span><h1 class="dash-title">Docs</h1><p class="dash-desc">Setup, commands and practical guidance. Updated 31 October 2026.</p></div>
+</header><nav class="docs-nav" aria-label="On this page"><a href="#guide">Getting started</a><a href="#setup">Feature setup</a><a href="#moderation">Moderation &amp; security</a><a href="#commands">Commands</a></nav>
     <section class="docs-guide" id="guide">
       <h2>Getting started</h2>
       <div class="docs-guide-body">
@@ -70,7 +73,7 @@
 <h3>Anti-nuke and anti-raid</h3><p>Both protections start disabled. Review <code>.antinuke rules</code> and <code>.antiraid</code> before enabling enforcement. Anti-nuke supports owner-approved escalation and fallback responses; anti-raid offers optional repeated joins, young-account bursts, newcomer spam detection, punishment budgets and temporary verification. Audit logs arrive after actions, and the bot cannot cross Discord role hierarchy or guarantee prevention.</p>
 <h3>AutoMod</h3><p>Add blocked terms with <code>.filter add</code>, configure the spam threshold with <code>.filter spam set</code>, choose the response, then enable the relevant filters. Exemptions and punishment cooldowns remain separate from deleting matching messages.</p>
 </div></section><section id="commands" class="docs-command-section"><h2>Commands</h2><p class="book-modal-sub">Browse all 365 registered commands and subcommands. Open an entry for syntax, aliases, arguments, examples and required permissions.</p><div class="book-search-row">
-          <span class="book-search-icon">🔍</span>
+          <span class="book-search-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></span>
           <input
             type="text"
             id="commandsSearch"
@@ -97,8 +100,8 @@
           <button type="button" id="commandsClear" class="docs-small-button">Clear</button>
         </div>
         <div class="book-list" id="commandsList" aria-label="Command results"></div></section><noscript><p class="docs-noscript">Command search requires JavaScript. Setup guides and policies are readable without it. Use .help &lt;command&gt; in Discord for detailed command information.</p></noscript></main>  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode">
-    <span class="theme-icon theme-icon-moon">🌙</span>
-    <span class="theme-icon theme-icon-sun">☀️</span>
+    <span class="theme-icon theme-icon-moon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></span>
+    <span class="theme-icon theme-icon-sun"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
   </button>
 
 <script src="commands-data.js?v=8"></script><script src="script.js?v=6"></script></body></html>
