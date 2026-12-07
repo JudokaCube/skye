@@ -116,49 +116,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('hashchange', route);
   route();
-/* ── Per-tile subtle 3D tilt ── */
-try {
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const tiles = document.querySelectorAll('.tile');
-  const MAX_TILT = 4; // degrees, kept subtle
-
-  tiles.forEach((tile) => {
-    let rect = null;
-    let pending = null;
-
-    tile.addEventListener('mouseenter', () => {
-      rect = tile.getBoundingClientRect();
-      tile.classList.remove('tile-resetting');
-    });
-
-    tile.addEventListener('mousemove', (e) => {
-      if (!rect) rect = tile.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      if (pending) return;
-      pending = requestAnimationFrame(() => {
-        pending = null;
-        const px = (x / rect.width) - 0.5;
-        const py = (y / rect.height) - 0.5;
-        const rotateY = (px * MAX_TILT * 2).toFixed(2);
-        const rotateX = (py * -MAX_TILT * 2).toFixed(2);
-        tile.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-      });
-    });
-
-    tile.addEventListener('mouseleave', () => {
-      rect = null;
-      tile.classList.add('tile-resetting');
-      tile.style.transform = '';
-    });
-  });
-})();
-} catch (e) { console.error('tile tilt setup failed:', e); }
-
-
-
 /* ── Theme toggle (dark / light) ── */
 try {
 (function () {
