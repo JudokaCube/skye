@@ -19,16 +19,21 @@ document.addEventListener('DOMContentLoaded', function () {
     return `<li>${code(parameter.name)} <span class="docs-param-type">${escape(parameter.type)} · ${parameter.required ? 'required' : 'optional'}</span><p>${escape(parameter.description)}${limits.length ? '<br>' + limits.join(' · ') : ''}</p></li>`;
   }
 
+  const searchableText = new Map(commands.map(command => [command, [command.name, '.' + command.name, command.slash, command.category, command.description, command.access,
+    ...command.aliases, ...(command.searchAliases || []), ...command.features, ...command.notes,
+    ...command.parentAliases.flatMap(parent => parent.aliases)].join(' ').toLowerCase()]));
+  const cardCache = new Map();
+  let searchTimer;
+  let lastResults;
   function render() {
+    clearTimeout(searchTimer);
     if (!list || !search) return;
     const query = search.value.trim().toLowerCase();
     const selected = category.value;
     const terms = query.split(/\s+/).filter(Boolean);
     const exactPath = commands.find(command => command.slash.toLowerCase() === query || ('.' + command.name).toLowerCase() === query);
     const results = commands.filter(command => {
-      const searchable = [command.name, '.' + command.name, command.slash, command.category, command.description, command.access,
-        ...command.aliases, ...(command.searchAliases || []), ...command.features, ...command.notes,
-        ...command.parentAliases.flatMap(parent => parent.aliases)].join(' ').toLowerCase();
+      const searchable = searchableText.get(command);
       return (!selected || command.category === selected) && (exactPath ? command === exactPath : terms.every(term => searchable.includes(term)));
     });
     results.sort((a, b) => {
@@ -41,7 +46,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
     count.textContent = `${results.length} / ${commands.length}`;
-    list.innerHTML = (results.length ? results.map(command => `
+    const signature = results.map(command => command.name).join('|');
+    if (signature === lastResults) return;
+    lastResults = signature;
+    const cards = results.map(command => {
+      if (!cardCache.has(command)) {
+        const template = document.createElement('template');
+        template.innerHTML = `
       <article class="dragon-card" data-command="${escape(command.name)}">
         <div class="dragon-card-head"><h3 class="dragon-card-name">${escape('.' + command.name)}</h3><span class="dragon-card-class">${escape(command.category)}</span></div>
         <p class="dragon-card-behaviour">${escape(command.description)}</p>
@@ -63,7 +74,18 @@ document.addEventListener('DOMContentLoaded', function () {
             <a class="docs-command-link" href="#command=${encodeURIComponent(command.name)}">Link to this command ↗</a>
           </div>
         </details>
-      </article>`).join('') : '<p class="book-list-empty">No commands match. Try a shorter search or clear the category filter.</p>');
+      </article>`;
+        cardCache.set(command, template.content.firstElementChild);
+      }
+      return cardCache.get(command);
+    });
+    if (!cards.length) {
+      const empty = document.createElement('p');
+      empty.className = 'book-list-empty';
+      empty.textContent = 'No commands match. Try a shorter search or clear the category filter.';
+      cards.push(empty);
+    }
+    list.replaceChildren(...cards);
     list.scrollTop = 0;
   }
 
@@ -74,7 +96,11 @@ document.addEventListener('DOMContentLoaded', function () {
       category.append(option);
     });
     render();
-    search.addEventListener('input', render);
+    search.addEventListener('input', event => {
+      clearTimeout(searchTimer);
+      if (!event.isComposing) searchTimer = setTimeout(render, 100);
+    });
+    search.addEventListener('compositionend', render);
     category.addEventListener('change', render);
     sort.addEventListener('change', render);
     document.getElementById('commandsClear').addEventListener('click', () => {
@@ -116,24 +142,5 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('hashchange', route);
   route();
-/* ── Theme toggle (dark / light) ── */
-try {
-(function () {
-  const root   = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  if (!toggle) return;
-
-  toggle.addEventListener('click', () => {
-    const isLight = root.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      root.removeAttribute('data-theme');
-      try { localStorage.setItem('jdkcube-theme', 'dark'); } catch (_) {}
-    } else {
-      root.setAttribute('data-theme', 'light');
-      try { localStorage.setItem('jdkcube-theme', 'light'); } catch (_) {}
-    }
-  });
-})();
-} catch (e) { console.error('theme toggle setup failed:', e); }
 
 });
